@@ -6,8 +6,8 @@ Produces, in results/ :
   ptp_motion.png         point-to-point sequence, stopping fully at each waypoint
   waypoints_motion.png   motion through the intermediate waypoint without stopping
 
-Each figure stacks joint positions (top) and joint velocities (bottom), matching
-the joint-state / joint-velocity plots produced by the original ROS study.
+Each figure shows joint positions on top and joint velocities below, laid out like
+the joint-state and joint-velocity plots from the original ROS project.
 """
 
 import os
@@ -33,8 +33,8 @@ def main():
     print("Rendering figures:")
     waypoints = np.vstack([Q_HOME, q_target, Q_FINAL])
 
-    # 1. Point-to-point sequence: zero waypoint velocity -> the arm fully stops at
-    #    each configuration (every joint velocity crosses zero at the mid waypoint).
+    # 1. Point-to-point sequence: zero waypoint velocity, so the arm stops at each
+    #    configuration (every joint velocity hits zero at the middle waypoint).
     plot_states_velocities(
         waypoint_trajectory(q_target, prescribe_mid_velocity=False),
         title="Point-to-Point Sequence (stop at each waypoint)",
@@ -44,8 +44,8 @@ def main():
         waypoint_velocities=np.zeros((3, 6)),
     )
 
-    # 2. Through-waypoints: prescribed velocity at the intermediate waypoint, so
-    #    joints 1 and 4 sweep through it without stopping.
+    # 2. Through the waypoints: a velocity is set at the middle waypoint, so joints
+    #    1 and 4 pass through it without stopping.
     traj_smooth = waypoint_trajectory(q_target, prescribe_mid_velocity=True)
     mid_vel = np.vstack([np.zeros(6), traj_smooth.velocities[1], np.zeros(6)])
     plot_states_velocities(

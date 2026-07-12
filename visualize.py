@@ -3,8 +3,8 @@
 Run:  python visualize.py
 
 Produces, in results/ :
-  ptp_animation.gif         point-to-point sequence: home -> IK target -> final
-  waypoints_animation.gif   through-waypoints (sweep through the intermediate one)
+  ptp_animation.gif         point-to-point sequence: home to IK target to final
+  waypoints_animation.gif   the same waypoints, sweeping through the middle one
 """
 
 import os
@@ -19,15 +19,15 @@ def main():
     q_target, _ = solve_target()
 
     print("Rendering animations:")
-    # Point-to-point: discrete moves that fully stop at each configuration
-    # (zero velocity at every waypoint == the arm halts at target before going on).
+    # Point-to-point: the arm fully stops at each configuration (every waypoint
+    # velocity is zero, so it halts at the target before moving on).
     make_animation(
         waypoint_trajectory(q_target, prescribe_mid_velocity=False),
         title="point-to-point sequence (stop at each)",
         out_path=os.path.join(RESULTS_DIR, "ptp_animation.gif"),
     )
-    # Through waypoints: joints 1 and 4 sweep through the intermediate waypoint
-    # without stopping (prescribed non-zero waypoint velocity).
+    # Through the waypoints: joints 1 and 4 pass through the middle waypoint without
+    # stopping, because it has a non-zero velocity set on it.
     make_animation(
         waypoint_trajectory(q_target, prescribe_mid_velocity=True),
         title="motion through waypoints",

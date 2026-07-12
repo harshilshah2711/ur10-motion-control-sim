@@ -10,9 +10,9 @@ from .pose_error import pose_error
 def inverse_kinematics(T_target, q0, max_iters=200, tol=1e-6, damping=0.05):
     """Damped-least-squares (Levenberg-Marquardt) inverse kinematics.
 
-    Iterates  q <- q + J^T (J J^T + lambda^2 I)^-1 e  until the pose error e
-    (position + axis-angle orientation) falls below `tol`. The damping term keeps
-    the update well-conditioned near singularities.
+    Takes the step  q <- q + J^T (J J^T + lambda^2 I)^-1 e  over and over until the
+    pose error e (position and axis-angle orientation) drops below `tol`. The damping
+    keeps the step stable near singularities.
     """
     q = np.array(q0, dtype=float)
     history = []

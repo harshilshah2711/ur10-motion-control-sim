@@ -1,4 +1,4 @@
-"""Build the home -> IK target -> final quintic trajectory."""
+"""Build the quintic trajectory from home to the IK target to the final config."""
 
 import numpy as np
 
@@ -7,12 +7,12 @@ from ..trajectory import QuinticTrajectory
 
 
 def waypoint_trajectory(q_target, prescribe_mid_velocity=False):
-    """Quintic through home -> IK target -> final configuration.
+    """Build a quintic trajectory from home to the IK target to the final config.
 
-    With `prescribe_mid_velocity` the intermediate waypoint carries MID_VELOCITY,
-    so joints 1 and 4 sweep through it smoothly (motion *through* the waypoint).
-    Otherwise all waypoint velocities are zero and every joint fully stops at each
-    configuration -- i.e. a sequence of discrete point-to-point moves.
+    With `prescribe_mid_velocity` the middle waypoint gets MID_VELOCITY, so joints 1
+    and 4 pass through it without stopping. Otherwise every waypoint velocity is
+    zero, so the arm stops at each configuration, like a series of separate
+    point-to-point moves.
     """
     waypoints = np.vstack([Q_HOME, q_target, Q_FINAL])
     velocities = np.zeros_like(waypoints)

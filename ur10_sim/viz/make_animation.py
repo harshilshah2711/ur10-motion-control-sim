@@ -14,10 +14,10 @@ from .arm_points import arm_points
 
 
 def make_animation(traj, title, out_path, fps=25):
-    """Save a 3D animation of the arm tracking `traj`, with a fading end-effector trace.
+    """Save a 3D animation of the arm following `traj`.
 
-    `out_path` is the full path of the GIF to write; its parent directory is
-    created if needed.
+    The end-effector leaves a fading trace behind it. `out_path` is where to write
+    the GIF; the folder is created if it isn't there already.
     """
     t = np.arange(0.0, traj.duration + 1e-9, 1.0 / fps)
     configs = np.array([traj.sample(ti)[0] for ti in t])
@@ -33,7 +33,7 @@ def make_animation(traj, title, out_path, fps=25):
     ax.set_xlabel("x (m)")
     ax.set_ylabel("y (m)")
     ax.set_zlabel("z (m)")
-    ax.set_title(f"UR10 — {title}")
+    ax.set_title(f"UR10 {title}")
     ax.view_init(elev=22, azim=45)
 
     (link_line,) = ax.plot([], [], [], "-o", color="#1f77b4", lw=4, ms=6, mfc="#ff7f0e")
